@@ -12,6 +12,7 @@
 package org.rosterleague.common;
 
 import java.util.List;
+import java.util.Set;
 
 
 public interface Request {
@@ -19,7 +20,7 @@ public interface Request {
 
     void createLeague(LeagueDetails leagueDetails);
 
-    void createPlayer(String id, String name, String position, double salary);
+    void createPlayer(String id, String name, String position, double salary, Set<String> countries);
 
     void createTeamInLeague(TeamDetails teamDetails, String leagueId);
 

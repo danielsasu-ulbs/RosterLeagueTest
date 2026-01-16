@@ -1,7 +1,9 @@
 package org.rosterleague.servlet;
 
 import java.io.*;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import jakarta.inject.Inject;
 import jakarta.servlet.http.*;
@@ -53,109 +55,140 @@ public class MainServlet extends HttpServlet {
             ejbRequest.createTeamInLeague(new TeamDetails("T9", "Penguins", "Incline Village"), "L4");
             ejbRequest.createTeamInLeague(new TeamDetails("T10", "Land Otters", "Tahoe City"), "L4");
 
+            Set<String> countries = new HashSet<>();
+            countries.add("UK");
+            countries.add("EU");
             // Players, Team T1
-            ejbRequest.createPlayer("P1", "Phil Jones", "goalkeeper", 100.00);
+            ejbRequest.createPlayer("P1", "Phil Jones", "goalkeeper", 100.00, countries);
             ejbRequest.addPlayer("P1", "T1");
+            countries.clear();
 
-            ejbRequest.createPlayer("P2", "Alice Smith", "defender", 505.00);
+            countries.add("UK");
+            countries.add("USA");
+            ejbRequest.createPlayer("P2", "Alice Smith", "defender", 505.00, countries);
             ejbRequest.addPlayer("P2", "T1");
+            countries.clear();
 
-            ejbRequest.createPlayer("P3", "Bob Roberts", "midfielder", 65.00);
+            countries.add("Germany");
+            countries.add("Poland");
+            ejbRequest.createPlayer("P3", "Bob Roberts", "midfielder", 65.00, countries);
             ejbRequest.addPlayer("P3", "T1");
+            countries.clear();
 
-            ejbRequest.createPlayer("P4", "Grace Phillips", "forward", 100.00);
+            countries.add("Poland");
+            countries.add("Norway");
+            ejbRequest.createPlayer("P4", "Grace Phillips", "forward", 100.00, countries);
             ejbRequest.addPlayer("P4", "T1");
+            countries.clear();
 
-            ejbRequest.createPlayer("P5", "Barney Bold", "defender", 100.00);
+            countries.add("Scotland");
+            countries.add("Ireland");
+            ejbRequest.createPlayer("P5", "Barney Bold", "defender", 100.00, countries);
             ejbRequest.addPlayer("P5", "T1");
+            countries.clear();
 
             // Players, Team T2
-            ejbRequest.createPlayer("P6", "Ian Carlyle", "goalkeeper", 555.00);
+            countries.add("Ireland");
+            countries.add("UK");
+            ejbRequest.createPlayer("P6", "Ian Carlyle", "goalkeeper", 555.00, countries);
             ejbRequest.addPlayer("P6", "T2");
+            countries.clear();
 
-            ejbRequest.createPlayer("P7", "Rebecca Struthers", "midfielder", 777.00);
+            countries.add("Ireland");
+            countries.add("Scotland");
+            ejbRequest.createPlayer("P7", "Rebecca Struthers", "midfielder", 777.00, countries);
             ejbRequest.addPlayer("P7", "T2");
+            countries.clear();
 
-            ejbRequest.createPlayer("P8", "Anne Anderson", "forward", 65.00);
+            countries.add("Scotland");
+            countries.add("UK");
+            ejbRequest.createPlayer("P8", "Anne Anderson", "forward", 65.00, countries);
             ejbRequest.addPlayer("P8", "T2");
+            countries.clear();
 
-            ejbRequest.createPlayer("P9", "Jan Wesley", "defender", 100.00);
+            countries.add("Spain");
+            countries.add("Portugal");
+            ejbRequest.createPlayer("P9", "Jan Wesley", "defender", 100.00, countries);
             ejbRequest.addPlayer("P9", "T2");
+            countries.clear();
 
-            ejbRequest.createPlayer("P10", "Terry Smithson", "midfielder", 100.00);
+            countries.add("Poland");
+            countries.add("Slovakia");
+            ejbRequest.createPlayer("P10", "Terry Smithson", "midfielder", 100.00, countries);
             ejbRequest.addPlayer("P10", "T2");
+            countries.clear();
 
             // Players, Team T3
-            ejbRequest.createPlayer("P11", "Ben Shore", "point guard", 188.00);
+            ejbRequest.createPlayer("P11", "Ben Shore", "point guard", 188.00, countries);
             ejbRequest.addPlayer("P11", "T3");
 
-            ejbRequest.createPlayer("P12", "Chris Farley", "shooting guard", 577.00);
+            ejbRequest.createPlayer("P12", "Chris Farley", "shooting guard", 577.00, countries);
             ejbRequest.addPlayer("P12", "T3");
 
-            ejbRequest.createPlayer("P13", "Audrey Brown", "small forward", 995.00);
+            ejbRequest.createPlayer("P13", "Audrey Brown", "small forward", 995.00, countries);
             ejbRequest.addPlayer("P13", "T3");
 
-            ejbRequest.createPlayer("P14", "Jack Patterson", "power forward", 100.00);
+            ejbRequest.createPlayer("P14", "Jack Patterson", "power forward", 100.00, countries);
             ejbRequest.addPlayer("P14", "T3");
 
-            ejbRequest.createPlayer("P15", "Candace Lewis", "point guard", 100.00);
+            ejbRequest.createPlayer("P15", "Candace Lewis", "point guard", 100.00, countries);
             ejbRequest.addPlayer("P15", "T3");
 
             // Players, Team T4
-            ejbRequest.createPlayer("P16", "Linda Berringer", "point guard", 844.00);
+            ejbRequest.createPlayer("P16", "Linda Berringer", "point guard", 844.00, countries);
             ejbRequest.addPlayer("P16", "T4");
 
-            ejbRequest.createPlayer("P17", "Bertrand Morris", "shooting guard", 452.00);
+            ejbRequest.createPlayer("P17", "Bertrand Morris", "shooting guard", 452.00, countries);
             ejbRequest.addPlayer("P17", "T4");
 
-            ejbRequest.createPlayer("P18", "Nancy White", "small forward", 833.00);
+            ejbRequest.createPlayer("P18", "Nancy White", "small forward", 833.00, countries);
             ejbRequest.addPlayer("P18", "T4");
 
-            ejbRequest.createPlayer("P19", "Billy Black", "power forward", 444.00);
+            ejbRequest.createPlayer("P19", "Billy Black", "power forward", 444.00, countries);
             ejbRequest.addPlayer("P19", "T4");
 
-            ejbRequest.createPlayer("P20", "Jodie James", "point guard", 100.00);
+            ejbRequest.createPlayer("P20", "Jodie James", "point guard", 100.00, countries);
             ejbRequest.addPlayer("P20", "T4");
 
             // Players, Team T5
-            ejbRequest.createPlayer("P21", "Henry Shute", "goalkeeper", 205.00);
+            ejbRequest.createPlayer("P21", "Henry Shute", "goalkeeper", 205.00, countries);
             ejbRequest.addPlayer("P21", "T5");
 
-            ejbRequest.createPlayer("P22", "Janice Walker", "defender", 857.00);
+            ejbRequest.createPlayer("P22", "Janice Walker", "defender", 857.00, countries);
             ejbRequest.addPlayer("P22", "T5");
 
-            ejbRequest.createPlayer("P23", "Wally Hendricks", "midfielder", 748.00);
+            ejbRequest.createPlayer("P23", "Wally Hendricks", "midfielder", 748.00, countries);
             ejbRequest.addPlayer("P23", "T5");
 
-            ejbRequest.createPlayer("P24", "Gloria Garber", "forward", 777.00);
+            ejbRequest.createPlayer("P24", "Gloria Garber", "forward", 777.00, countries);
             ejbRequest.addPlayer("P24", "T5");
 
-            ejbRequest.createPlayer("P25", "Frank Fletcher", "defender", 399.00);
+            ejbRequest.createPlayer("P25", "Frank Fletcher", "defender", 399.00, countries);
             ejbRequest.addPlayer("P25", "T5");
 
             // Players, Team T9
-            ejbRequest.createPlayer("P30", "Lakshme Singh", "downhill", 450.00);
+            ejbRequest.createPlayer("P30", "Lakshme Singh", "downhill", 450.00, countries);
             ejbRequest.addPlayer("P30", "T9");
 
-            ejbRequest.createPlayer("P31", "Mariela Prieto", "freestyle", 420.00);
+            ejbRequest.createPlayer("P31", "Mariela Prieto", "freestyle", 420.00, countries);
             ejbRequest.addPlayer("P31", "T9");
 
             // Players, Team T10
-            ejbRequest.createPlayer("P32", "Soren Johannsen", "freestyle", 375.00);
+            ejbRequest.createPlayer("P32", "Soren Johannsen", "freestyle", 375.00, countries);
             ejbRequest.addPlayer("P32", "T10");
 
-            ejbRequest.createPlayer("P33", "Andre Gerson", "freestyle", 396.00);
+            ejbRequest.createPlayer("P33", "Andre Gerson", "freestyle", 396.00, countries);
             ejbRequest.addPlayer("P33", "T10");
 
-            ejbRequest.createPlayer("P34", "Zoria Lepsius", "downhill", 431.00);
+            ejbRequest.createPlayer("P34", "Zoria Lepsius", "downhill", 431.00, countries);
             ejbRequest.addPlayer("P34", "T10");
 
             // Players, no team
-            ejbRequest.createPlayer("P26", "Hobie Jackson", "pitcher", 582.00);
-            ejbRequest.createPlayer("P27", "Melinda Kendall", "catcher", 677.00);
+            ejbRequest.createPlayer("P26", "Hobie Jackson", "pitcher", 582.00, countries);
+            ejbRequest.createPlayer("P27", "Melinda Kendall", "catcher", 677.00, countries);
 
             // Players, multiple teams
-            ejbRequest.createPlayer("P28", "Constance Adams", "substitute", 966.00);
+            ejbRequest.createPlayer("P28", "Constance Adams", "substitute", 966.00, countries);
             ejbRequest.addPlayer("P28", "T1");
             ejbRequest.addPlayer("P28", "T3");
 

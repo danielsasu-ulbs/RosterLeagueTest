@@ -14,6 +14,7 @@ package org.rosterleague.entities;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Collection;
+import java.util.Set;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -30,16 +31,18 @@ public class Player implements Serializable {
     private String position;
     private double salary;
     private Collection<Team> teams;
+    private Set<String> countries;
         
     /** Creates a new instance of Player */
     public Player() {
     }
     
-    public Player(String id, String name, String position, double salary) {
+    public Player(String id, String name, String position, double salary, Set<String> countries) {
         this.id = id;
         this.name = name;
         this.position = position;
         this.salary = salary;
+        this.countries = countries;
     }
 
     @Id
@@ -91,5 +94,12 @@ public class Player implements Serializable {
     public void dropTeam(Team team) {
         this.getTeams().remove(team);
     }
-    
+
+    public Set<String> getCountries() {
+        return countries;
+    }
+
+    public void setCountries(Set<String> countries) {
+        this.countries = countries;
+    }
 }

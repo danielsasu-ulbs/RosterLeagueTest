@@ -15,6 +15,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -53,10 +54,10 @@ public class RequestBean implements Request, Serializable {
     }
 
     @Override
-    public void createPlayer(String id, String name, String position, double salary) {
+    public void createPlayer(String id, String name, String position, double salary, Set<String> countries) {
         logger.info("createPlayer");
         try {
-            Player player = new Player(id, name, position, salary);
+            Player player = new Player(id, name, position, salary, countries);
             em.persist(player);
         } catch (Exception ex) {
             throw new EJBException(ex);
@@ -113,7 +114,7 @@ public class RequestBean implements Request, Serializable {
         logger.info("getPlayerDetails");
         try {
             Player player = em.find(Player.class, playerId);
-            PlayerDetails playerDetails = new PlayerDetails(player.getId(), player.getName(), player.getPosition(), player.getSalary());
+            PlayerDetails playerDetails = new PlayerDetails(player.getId(), player.getName(), player.getPosition(), player.getSalary(), player.getCountries());
             return playerDetails;
         } catch (Exception ex) {
             throw new EJBException(ex);
@@ -520,7 +521,7 @@ public class RequestBean implements Request, Serializable {
     private List<PlayerDetails> copyPlayersToDetails(List<Player> players) {
         List<PlayerDetails> detailsList = new ArrayList<>();
         for (Player player : players) {
-            PlayerDetails playerDetails = new PlayerDetails(player.getId(), player.getName(), player.getPosition(), player.getSalary());
+            PlayerDetails playerDetails = new PlayerDetails(player.getId(), player.getName(), player.getPosition(), player.getSalary(), player.getCountries());
             detailsList.add(playerDetails);
         }
         return detailsList;
